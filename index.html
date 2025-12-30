@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Suhani ❤️</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Montserrat:wght@300;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- 1. PREMIUM ROMANTIC THEME --- */
+        body {
+            margin: 0; padding: 0;
+            /* Deep, rich romantic gradient */
+            background: linear-gradient(-45deg, #1a0633, #4a148c, #880e4f, #000000);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            color: white;
+            font-family: 'Montserrat', sans-serif;
+            overflow: hidden; 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            text-align: center;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        #canvas {
+            position: fixed; top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: 0; pointer-events: none;
+        }
+
+        /* --- 2. GLASSMORPHISM CARDS --- */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 25px;
+            padding: 40px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+            z-index: 10;
+            position: relative;
+            transition: transform 0.3s ease, opacity 0.5s ease;
+        }
+
+        .hidden { display: none !important; }
+
+        /* Animation Classes */
+        .fade-in { animation: scaleUp 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        @keyframes scaleUp {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* Typography */
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3rem;
+            margin-bottom: 10px;
+            color: #ffb7c5;
+            text-shadow: 0 0 15px rgba(255, 183, 197, 0.8);
+        }
+
+        p { font-size: 1rem; line-height: 1.6; color: #e0e0e0; }
+
+        /* Timer Styling - Adjusted for Mobile */
+        #timer { 
+            font-size: 2.5rem; 
+            font-weight: 600; 
+            margin: 20px 0; 
+            color: #fff; 
+            text-shadow: 0 0 20px white; 
+            white-space: nowrap;
+        }
+
+        /* Buttons */
+        .btn {
+            background: linear-gradient(45deg, #ff4d6d, #ff8fa3);
+            color: white; border: none;
+            padding: 15px 40px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            margin: 15px;
+            box-shadow: 0 4px 15px rgba(255, 77, 109, 0.4);
+            transition: all 0.3s ease;
+            font-family: 'Montserrat', sans-serif;
+            text-transform: uppercase;
+        }
+        .btn:hover { transform: translateY(-5px); box-shadow: 0 8px 25px rgba(255, 77, 109, 0.6); }
+        .btn-secondary { background: linear-gradient(45deg, #555, #777); box-shadow: 0 4px 15px rgba(0,0,0,0.3); }
+
+        /* Heart Rain */
+        .heart-particle {
+            position: absolute;
+            cursor: pointer;
+            user-select: none;
+            z-index: 20;
+            animation: floatUp 4s linear forwards;
+        }
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Icons & Grid */
+        .icons-grid { display: flex; justify-content: center; flex-wrap: wrap; gap: 20px; margin-top: 20px; }
+        .icon-box {
+            background: rgba(255, 255, 255, 0.15); padding: 20px; border-radius: 50%;
+            width: 70px; height: 70px; display: flex; flex-direction: column;
+            justify-content: center; align-items: center; cursor: pointer;
+            transition: 0.3s; border: 1px solid rgba(255,255,255,0.3);
+        }
+        .icon-box:hover { background: rgba(255, 77, 109, 0.8); transform: scale(1.1); }
+        .icon-box i { font-size: 1.8rem; color: white; }
+        .icon-label { font-size: 0.7rem; margin-top: 5px; opacity: 0.8; }
+
+        /* Trap Shake */
+        .shake { animation: shake 0.5s; border: 2px solid red; }
+        @keyframes shake {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(-5px, 5px) rotate(-5deg); }
+            75% { transform: translate(5px, -5px) rotate(5deg); }
+        }
+
+        /* Modal & Gallery */
+        .modal {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.9); display: flex; justify-content: center; align-items: center;
+            z-index: 100; backdrop-filter: blur(10px);
+        }
+        .modal-content {
+            background: #1a1a1a; padding: 30px; border-radius: 20px;
+            max-width: 85%; max-height: 80vh; overflow-y: auto; border: 1px solid #ff4d6d;
+        }
+        .close-btn { position: absolute; top: 15px; right: 20px; font-size: 2rem; cursor: pointer; color: #ff4d6d; }
+        .letter-text { white-space: pre-wrap; font-family: 'Montserrat', sans-serif; font-size: 0.95rem; color: #ddd; line-height: 1.8; }
+        .modal-img { width: 100%; border-radius: 10px; margin-bottom: 10px; }
+
+        .photo-gallery { display: flex; flex-wrap: wrap; justify-content: center; gap: 15px; padding: 20px 0; }
+        .photo-item {
+            width: 45%; border-radius: 10px; overflow: hidden; border: 3px solid white;
+            transition: 0.3s; cursor: pointer; transform: rotate(-3deg);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+        }
+        .photo-item:nth-child(even) { transform: rotate(3deg); }
+        .photo-item:hover { transform: scale(1.2) rotate(0deg); z-index: 20; box-shadow: 0 0 25px rgba(255, 77, 109, 0.8); }
+        .photo-item img { width: 100%; display: block; }
+    </style>
+</head>
+<body>
+
+    <canvas id="canvas"></canvas>
+
+    <div id="page1" class="glass-card fade-in">
+        <h1>Counting Down...</h1>
+        <div id="timer">Loading...</div>
+        <p>Wait for it, Suhani...</p>
+        <button id="startBtn" class="btn hidden" onclick="goToPage2()">Open My Gift ❤️</button>
+    </div>
+
+    <div id="page2" class="glass-card hidden fade-in">
+        <h1 style="font-size: 2.8rem;">HAPPIEST NEW YEAR<br>KUCHUPUCHU! 🎆</h1>
+        <p>I have a surprise for you. Will you accept it?</p>
+        <div style="margin-top: 20px;">
+            <button class="btn" onclick="goToPage3()">YES</button>
+            <button class="btn btn-secondary" onclick="triggerTrap()">NO</button>
+        </div>
+    </div>
+
+    <div id="trapPage" class="glass-card hidden shake">
+        <h1 style="color: #ff4444; font-weight:bold;">EXCUSE ME? 🔪</h1>
+        <img src="cat_knife.jpg" alt="Cat with knife" style="width:100%; border-radius:10px; box-shadow: 0 0 15px red; margin: 15px 0;">
+        <p style="color: #ffaaaa; font-weight: bold;">You don't have a choice, madam.<br>Go back and press YES.</p>
+        <button class="btn" style="background: red;" onclick="resetTrap()">Okay, I'm sorry! YES!</button>
+    </div>
+
+    <div id="page3" class="glass-card hidden fade-in">
+        <h1>For My Love</h1>
+        <p>Tap each icon to discover my heart.</p>
+        <div class="icons-grid">
+            <div class="icon-box" onclick="openLetter()">
+                <i class="fas fa-envelope"></i> <span class="icon-label">Letter</span>
+            </div>
+            <div class="icon-box" onclick="playMusic()">
+                <i class="fas fa-music"></i> <span class="icon-label">Music</span>
+            </div>
+            <div class="icon-box" onclick="openBouquet()">
+                <i class="fas fa-seedling"></i> <span class="icon-label">Flowers</span>
+            </div>
+            <div class="icon-box" onclick="openPhotos()">
+                <i class="fas fa-images"></i> <span class="icon-label">Us</span>
+            </div>
+        </div>
+        <br><br>
+        <button class="btn" onclick="goToPage4()">Next &rarr;</button>
+    </div>
+
+    <div id="page4" class="glass-card hidden fade-in">
+        <h1>I Love You, Suhani</h1>
+        <p style="margin-top: 20px;">Thank you for everything. I hope we have the best year ahead.</p>
+        <hr style="border: 0; height: 1px; background: rgba(255,255,255,0.3); margin: 20px 0;">
+        <p style="font-size: 0.9rem; font-style: italic; opacity: 0.8;">
+            <strong>P.S.</strong> Making this made my dimaag go pagal but it is okay because I love you more than anything else in the world.
+        </p>
+        <br>
+        <i class="fas fa-heart" style="color: #ff4d6d; font-size: 3rem; animation: heartbeat 1.5s infinite;"></i>
+    </div>
+
+    <audio id="bgMusic"><source src="song.mp3" type="audio/mpeg"></audio>
+
+    <div id="contentModal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <script>
+        // --- REAL NEW YEAR COUNTDOWN (Jan 1, 2026) ---
+        const newYearDate = new Date("January 1, 2026 00:00:00").getTime();
+        
+        const timerInterval = setInterval(function() {
+            const now = new Date().getTime();
+            const distance = newYearDate - now;
+
+            // Calculate Days, Hours, Minutes, Seconds
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            if (distance > 0) {
+                // Update the timer display
+                document.getElementById("timer").innerHTML = 
+                    days + "d " + hours + "h " + minutes + "m " + seconds + "s ";
+            } else {
+                // When countdown ends
+                clearInterval(timerInterval);
+                document.getElementById("timer").innerHTML = "HAPPY NEW YEAR!";
+                document.getElementById("startBtn").classList.remove("hidden");
+                // Auto-shake button for attention
+                document.getElementById("startBtn").style.animation = "scaleUp 0.5s infinite alternate";
+            }
+        }, 1000);
+
+        // --- NAVIGATION ---
+        function goToPage2() {
+            document.getElementById('page1').classList.add('hidden');
+            document.getElementById('page2').classList.remove('hidden');
+            startFireworks(); // Start Canvas Fireworks
+            spawnHearts();    // Start Heart Rain
+        }
+        function triggerTrap() {
+            document.getElementById('page2').classList.add('hidden');
+            document.getElementById('trapPage').classList.remove('hidden');
+        }
+        function resetTrap() {
+            document.getElementById('trapPage').classList.add('hidden');
+            document.getElementById('page2').classList.remove('hidden');
+        }
+        function goToPage3() {
+            document.getElementById('page2').classList.add('hidden');
+            document.getElementById('page3').classList.remove('hidden');
+        }
+        function goToPage4() {
+            document.getElementById('page3').classList.add('hidden');
+            document.getElementById('page4').classList.remove('hidden');
+        }
+
+        // --- CONTENT FUNCTIONS ---
+        const modal = document.getElementById('contentModal');
+        const modalBody = document.getElementById('modalBody');
+        function closeModal() { modal.classList.add('hidden'); modalBody.innerHTML = ""; }
+
+        function openLetter() {
+            modalBody.innerHTML = `
+                <h2 style="color:#ff4d6d; font-family:'Dancing Script'">My Love,</h2>
+                <div class="letter-text">
+From May 22, 2025 to this New Year, these seven months with you have been nothing but beautiful. When I look at you, I don’t just see time passing but I see us making memories together, lessons being learned and our love quietly growing stronger with every single day.
+<br><br>
+We’ve had our share of silly fights( mujhe toh bada mazaa ata ha ladne mein vaise )and pointless arguments ( jo ki hum bhar bhar ke krte ha ). But somewhere in between those moments, I’ve realised that even when we disagreed, I never stopped choosing you( and i’ll never stop ).
+<br><br>
+Loving you has taught me patience, understanding, and what it truly means to care for someone beyond my ego and pride. You’ve become my happiness, and the person I think of when I imagine peace.
+<br><br>
+As this New Year begins, I don’t just wish for good days, I wish for us. I wish to welcome every New Year with you BY MY SIDE, to grow old with you, to learn with you, and to love you better with time. I hope this is just the beginning of a lifetime of New Years, arguments we’ll laugh about later, and love that never fades.
+<br><br>
+Thank you for these seven unforgettable months. Thank you for staying, for trying, and for being you.
+<br><br>
+Forever yours,<br>
+Anmol ❤️
+                </div>
+            `;
+            modal.classList.remove('hidden');
+        }
+
+        function playMusic() {
+            const audio = document.getElementById("bgMusic");
+            if (audio.paused) { audio.play(); alert("Playing our song... 🎶"); } else { audio.pause(); alert("Music paused."); }
+        }
+        function openBouquet() {
+            modalBody.innerHTML = `<h2 style="font-family:'Dancing Script'">Flowers for you 🌹</h2><img src="bouquet.jpg" class="modal-img"><p>Because you are more beautiful than any flower.</p>`;
+            modal.classList.remove('hidden');
+        }
+        function openPhotos() {
+            let html = '<h2 style="font-family:\'Dancing Script\'">Our Memories ❤️</h2><div class="photo-gallery">';
+            for(let i=1; i<=7; i++) html += `<div class="photo-item"><img src="photo${i}.jpg"></div>`;
+            html += '</div>';
+            modalBody.innerHTML = html;
+            modal.classList.remove('hidden');
+        }
+
+        // --- HEART RAIN (INTERACTIVE) ---
+        function spawnHearts() {
+            const heartInterval = setInterval(() => {
+                const heart = document.createElement('div');
+                heart.innerHTML = '❤️';
+                heart.className = 'heart-particle';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.top = '100vh';
+                heart.style.fontSize = (Math.random() * 30 + 20) + 'px';
+                
+                heart.onclick = function() {
+                    this.innerHTML = '✨';
+                    this.style.transform = 'scale(2)';
+                    this.style.opacity = '0';
+                    setTimeout(() => this.remove(), 200);
+                };
+
+                document.body.appendChild(heart);
+                setTimeout(() => { heart.remove(); }, 4000);
+            }, 300);
+        }
+
+        // --- FIREWORKS ---
+        function startFireworks() {
+            const canvas = document.getElementById("canvas");
+            const ctx = canvas.getContext("2d");
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            let particles = [];
+
+            class Particle {
+                constructor(x, y, color) {
+                    this.x = x; this.y = y; this.color = color;
+                    this.velocity = { x: (Math.random() - 0.5) * 8, y: (Math.random() - 0.5) * 8 };
+                    this.alpha = 1; this.friction = 0.96;
+                }
+                draw() {
+                    ctx.globalAlpha = this.alpha;
+                    ctx.beginPath(); ctx.arc(this.x, this.y, 3, 0, Math.PI * 2);
+                    ctx.fillStyle = this.color; ctx.fill();
+                }
+                update() {
+                    this.velocity.x *= this.friction; this.velocity.y *= this.friction;
+                    this.x += this.velocity.x; this.y += this.velocity.y; this.alpha -= 0.01;
+                }
+            }
+
+            function animate() {
+                requestAnimationFrame(animate);
+                ctx.fillStyle = 'rgba(0, 0, 0, 0.1)';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                particles.forEach((p, i) => { if(p.alpha > 0) { p.update(); p.draw(); } else particles.splice(i,1); });
+                
+                if (Math.random() < 0.05) {
+                    const x = Math.random() * canvas.width;
+                    const y = Math.random() * canvas.height / 2;
+                    const color = `hsl(${Math.random() * 360}, 100%, 70%)`;
+                    for (let i=0; i<30; i++) particles.push(new Particle(x, y, color));
+                }
+            }
+            animate();
+        }
+    </script>
+</body>
+</html>
